@@ -2,15 +2,17 @@
  * ExperienceSection (timeline)
  * - Items come from `data/portfolio.ts`.
  */
-import { SectionHeading, sectionWrapper } from "@/components/SectionHeading";
+import { SectionHeading } from "@/components/SectionHeading";
 import { TimelineList } from "@/components/TimelineList";
 import { roles } from "@/data/portfolio";
+import { messages } from "@/lib/messages";
+import { sectionWrapper } from "@/lib/utils";
 
 export default function ExperienceSection() {
   return (
     <section className="scroll-mt-24" id="experience">
       <div className={`${sectionWrapper} text-left`}>
-        <SectionHeading title="Experience" />
+        <SectionHeading title={messages.experience} />
         <TimelineList
           items={roles.map((role) => ({
             ...role,

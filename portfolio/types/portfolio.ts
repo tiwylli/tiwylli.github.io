@@ -1,16 +1,18 @@
+import type { LocalizedText } from "@/lib/messages";
+
 export type NavItem = {
-  label: string;
+  label: LocalizedText;
   href: string; // anchor target like #about
 };
 
 export type HeroContent = {
   name: string;
-  intro: string;
+  intro: LocalizedText;
   resumeUrl?: string;
 };
 
 export type SocialLink = {
-  label: string;
+  label: LocalizedText;
   href: string;
   icon: "mail" | "linkedin" | "github";
 };
@@ -23,29 +25,29 @@ export type PortfolioPageProps = {
 
 export type Project = {
   slug: string;
-  title: string;
-  description: string;
+  title: LocalizedText;
+  description: LocalizedText;
   tech: string[];
-  date?: string;
+  date?: LocalizedText;
   github?: string;
   video?: string;
   image?: string;
-  details?: string[];
+  details?: LocalizedText[];
   demo?: string;
   repo?: string;
 };
 
 export type Role = {
-  company: string;
-  title: string;
-  period: string;
-  summary: string;
-  bullets?: string[];
+  company: string | LocalizedText;
+  title: LocalizedText;
+  period: LocalizedText;
+  summary: LocalizedText;
+  bullets?: LocalizedText[];
 };
 
 export type EducationItem = {
-  school: string;
-  degree: string;
-  period: string;
-  summary?: string;
+  school: string | LocalizedText;
+  degree: LocalizedText;
+  period: LocalizedText;
+  summary?: LocalizedText;
 };

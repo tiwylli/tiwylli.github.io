@@ -4,14 +4,20 @@
  */
 import { Chip } from "@heroui/chip";
 
-import { SectionHeading, sectionWrapper } from "@/components/SectionHeading";
+import { SectionHeading } from "@/components/SectionHeading";
 import { about } from "@/data/portfolio";
+import { messages } from "@/lib/messages";
+import { sectionWrapper } from "@/lib/utils";
 
 export default function AboutSection() {
   return (
     <section className="scroll-mt-24" id="about">
       <div className={`${sectionWrapper} text-left`}>
-        <SectionHeading accentLength={2} className="mb-6" title="About" />
+        <SectionHeading
+          accentLength={2}
+          className="mb-6"
+          title={messages.about}
+        />
         <p className="text-body max-w-3xl">{about.summary}</p>
         <div className="mt-6 flex flex-wrap gap-2">
           {about.skills.map((s) => (

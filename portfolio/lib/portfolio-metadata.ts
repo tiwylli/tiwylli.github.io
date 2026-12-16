@@ -15,11 +15,11 @@ export function getPortfolioMetadata(
     return {};
   }
 
-  const title = project.title;
-  const description = project.description;
+  const title = project.title.en;
+  const description = project.description.en;
   const canonical = getPortfolioPath(section, project.slug);
   const image = project.image
-    ? [{ url: project.image, alt: project.title }]
+    ? [{ url: project.image, alt: title }]
     : undefined;
 
   return {

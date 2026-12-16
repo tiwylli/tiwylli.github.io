@@ -8,7 +8,10 @@ import { Button } from "@heroui/button";
 import clsx from "clsx";
 import NextLink from "next/link";
 
-import { SectionHeading, sectionWrapper } from "@/components/SectionHeading";
+import { useLocale } from "@/components/LocaleProvider";
+import { SectionHeading } from "@/components/SectionHeading";
+import { mediaDescriptions, messages } from "@/lib/messages";
+import { sectionWrapper } from "@/lib/utils";
 
 type PortfolioSectionProps = {
   entries: Project[];
@@ -16,6 +19,7 @@ type PortfolioSectionProps = {
 };
 
 export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
+  const { locale } = useLocale();
   const isResearch = section === "research";
   const mediaClassName = isResearch
     ? "block h-auto w-full"
@@ -25,23 +29,25 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
   return (
     <section className="scroll-mt-24" id={section}>
       <div className={`${sectionWrapper} text-left`}>
-        <SectionHeading title={isResearch ? "Research" : "Projects"} />
+        <SectionHeading title={messages[section]} />
         <div className="grid gap-6">
           {entries.map((p) => {
             const hasVideo = Boolean(p.video);
-            const useVideo =
-              (!p.image && hasVideo) || Boolean(videoOn[p.title]);
+            const useVideo = (!p.image && hasVideo) || Boolean(videoOn[p.slug]);
             const showMedia = Boolean(p.image || p.video);
             const externalUrl =
               p.github ?? p.repo ?? (isResearch ? p.demo : undefined);
             const externalLabel =
               externalUrl && externalUrl.includes("github.com")
-                ? "GitHub"
-                : "Project site";
+                ? messages.gitHub[locale]
+                : messages.projectSite[locale];
+            const mediaToggleLabel = useVideo
+              ? messages.showImage[locale]
+              : messages.showVideo[locale];
 
             return (
               <Card
-                key={p.title}
+                key={p.slug}
                 className="rounded-xl border border-emerald-200 bg-emerald-50/90 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 dark:border-emerald-800/70 dark:bg-slate-900/70"
               >
                 <CardBody className="flex flex-col gap-4 pt-4">
@@ -52,18 +58,18 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
                   >
                     <div className="flex flex-col gap-4 text-slate-700 dark:text-slate-200">
                       <h3 className="heading-card text-slate-900 dark:text-slate-100">
-                        {p.title}
+                        {p.title[locale]}
                       </h3>
                       <div className="space-y-3">
                         <div className="flex items-start justify-between gap-3">
                           <p className="text-body flex-1 dark:text-slate-200">
-                            {p.description}
+                            {p.description[locale]}
                           </p>
                         </div>
                         {p.details?.length ? (
                           <ul className="list-disc space-y-2 pl-5 text-sm">
                             {p.details.map((d) => (
-                              <li key={d}>{d}</li>
+                              <li key={d.en}>{d[locale]}</li>
                             ))}
                           </ul>
                         ) : null}
@@ -76,7 +82,7 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
                           size="sm"
                           variant="flat"
                         >
-                          Details
+                          {messages.details[locale]}
                         </Button>
                         {externalUrl ? (
                           <Button
@@ -101,7 +107,7 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
                             target="_blank"
                             variant="flat"
                           >
-                            Try live demo
+                            {messages.tryDemo[locale]}
                           </Button>
                         ) : null}
                       </div>
@@ -116,7 +122,7 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
                       >
                         {hasVideo && (
                           <Button
-                            aria-label={useVideo ? "Show image" : "Show video"}
+                            aria-label={mediaToggleLabel}
                             className="absolute right-2 top-2 z-10 border border-green-200 bg-white/90 text-green-800 shadow-sm transition hover:-translate-y-0.5 dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-emerald-100"
                             size="sm"
                             variant="flat"
@@ -125,11 +131,11 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
                               e.stopPropagation();
                               setVideoOn((prev) => ({
                                 ...prev,
-                                [p.title]: !useVideo,
+                                [p.slug]: !useVideo,
                               }));
                             }}
                           >
-                            {useVideo ? "Show image" : "Show video"}
+                            {mediaToggleLabel}
                           </Button>
                         )}
                         {hasVideo && useVideo ? (
@@ -144,7 +150,9 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
                           />
                         ) : (
                           <img
-                            alt={`${p.title} preview`}
+                            alt={mediaDescriptions.preview[locale](
+                              p.title[locale],
+                            )}
                             className={mediaClassName}
                             decoding="async"
                             loading="lazy"
