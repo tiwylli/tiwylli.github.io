@@ -6,26 +6,26 @@
  */
 import HeaderNav from "@/components/HeaderNav";
 import HeroSection from "@/components/HeroSection";
-import ProjectsSection from "@/components/ProjectsSection";
+import { PortfolioSection } from "@/components/PortfolioSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import EducationSection from "@/components/EducationSection";
-import ResearchSection from "@/components/ResearchSection";
 import LeadershipSection from "@/components/LeadershipSection";
 import { BackgroundLayer } from "@/components/BackgroundLayer";
+import { projects, research } from "@/data/portfolio";
 
 export default function HomePage() {
   return (
     <main className="relative min-h-screen scroll-smooth bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-50">
       <div className="relative z-0 min-h-screen">
-          <BackgroundLayer density="home" />
+        <BackgroundLayer density="home" />
         <div className="relative z-10 px-8 sm:px-12 md:px-24">
           <HeaderNav />
           <HeroSection />
           {/* <AboutSection /> */}
           <ExperienceSection />
-          <ResearchSection />
+          <PortfolioSection entries={research} section="research" />
           <EducationSection />
-          <ProjectsSection />
+          <PortfolioSection entries={projects} section="projects" />
           <LeadershipSection />
           <footer className="flex flex-col items-center justify-between gap-3 py-6 text-sm text-slate-500 dark:text-slate-400 sm:flex-row">
             <p className="text-center sm:text-left">

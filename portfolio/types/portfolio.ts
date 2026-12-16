@@ -15,6 +15,12 @@ export type SocialLink = {
   icon: "mail" | "linkedin" | "github";
 };
 
+export type PortfolioSectionName = "projects" | "research";
+
+export type PortfolioPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
 export type Project = {
   slug: string;
   title: string;

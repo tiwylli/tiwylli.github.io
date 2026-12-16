@@ -1,35 +1,41 @@
 "use client";
 
-/**
- * ResearchSection
- * - Items come from `data/portfolio.ts`.
- * - Items link out to details and external sources when available.
- */
+import type { PortfolioSectionName, Project } from "@/types/portfolio";
+
 import { useState } from "react";
 import { Card, CardBody } from "@heroui/card";
 import { Button } from "@heroui/button";
+import clsx from "clsx";
+import NextLink from "next/link";
 
 import { SectionHeading, sectionWrapper } from "@/components/SectionHeading";
-import NextLink from "next/link";
-import { research } from "@/data/portfolio";
 
-export default function ResearchSection() {
+type PortfolioSectionProps = {
+  entries: Project[];
+  section: PortfolioSectionName;
+};
+
+export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
+  const isResearch = section === "research";
+  const mediaClassName = isResearch
+    ? "block h-auto w-full"
+    : "block h-full w-full object-cover";
   const [videoOn, setVideoOn] = useState<Record<string, boolean>>({});
 
   return (
-    <section className="scroll-mt-24" id="research">
+    <section className="scroll-mt-24" id={section}>
       <div className={`${sectionWrapper} text-left`}>
-        <SectionHeading title="Research" />
+        <SectionHeading title={isResearch ? "Research" : "Projects"} />
         <div className="grid gap-6">
-          {research.map((p) => {
+          {entries.map((p) => {
             const hasVideo = Boolean(p.video);
             const useVideo =
               (!p.image && hasVideo) || Boolean(videoOn[p.title]);
             const showMedia = Boolean(p.image || p.video);
-            const targetUrl = p.github ?? p.repo ?? p.demo;
-            const hasExternal = Boolean(targetUrl);
+            const externalUrl =
+              p.github ?? p.repo ?? (isResearch ? p.demo : undefined);
             const externalLabel =
-              targetUrl && targetUrl.includes("github.com")
+              externalUrl && externalUrl.includes("github.com")
                 ? "GitHub"
                 : "Project site";
 
@@ -66,17 +72,17 @@ export default function ResearchSection() {
                         <Button
                           as={NextLink}
                           className="border border-emerald-300 bg-white/80 text-emerald-700 dark:border-emerald-800/60 dark:bg-slate-800/70 dark:text-emerald-100"
+                          href={`/${section}/${p.slug}`}
                           size="sm"
                           variant="flat"
-                          href={`/research/${p.slug}`}
                         >
                           Details
                         </Button>
-                        {hasExternal ? (
+                        {externalUrl ? (
                           <Button
                             as="a"
                             className="border border-green-200 bg-white/80 text-green-800 dark:border-emerald-800/60 dark:bg-slate-800/70 dark:text-emerald-100"
-                            href={targetUrl}
+                            href={externalUrl}
                             rel="noreferrer noopener"
                             size="sm"
                             target="_blank"
@@ -85,16 +91,35 @@ export default function ResearchSection() {
                             {externalLabel}
                           </Button>
                         ) : null}
+                        {!isResearch && p.demo ? (
+                          <Button
+                            as="a"
+                            className="border border-green-200 bg-white/80 text-green-800 dark:border-emerald-800/60 dark:bg-slate-800/70 dark:text-emerald-100"
+                            href={p.demo}
+                            rel="noreferrer noopener"
+                            size="sm"
+                            target="_blank"
+                            variant="flat"
+                          >
+                            Try live demo
+                          </Button>
+                        ) : null}
                       </div>
                     </div>
                     {showMedia ? (
-                      <div className="relative w-full overflow-hidden rounded-lg border border-green-100 bg-white/60 dark:border-emerald-800/60 dark:bg-slate-800/60 lg:self-start">
+                      <div
+                        className={clsx(
+                          "relative w-full overflow-hidden rounded-lg border border-green-100 bg-white/60 dark:border-emerald-800/60 dark:bg-slate-800/60",
+                          !isResearch && "aspect-[16/9]",
+                          "lg:self-start",
+                        )}
+                      >
                         {hasVideo && (
                           <Button
+                            aria-label={useVideo ? "Show image" : "Show video"}
                             className="absolute right-2 top-2 z-10 border border-green-200 bg-white/90 text-green-800 shadow-sm transition hover:-translate-y-0.5 dark:border-emerald-800/60 dark:bg-slate-800/80 dark:text-emerald-100"
                             size="sm"
                             variant="flat"
-                            aria-label={useVideo ? "Show image" : "Show video"}
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
@@ -110,17 +135,17 @@ export default function ResearchSection() {
                         {hasVideo && useVideo ? (
                           <video
                             autoPlay
-                            className="block h-auto w-full"
                             loop
                             muted
                             playsInline
+                            className={mediaClassName}
                             preload="metadata"
                             src={p.video}
                           />
                         ) : (
                           <img
                             alt={`${p.title} preview`}
-                            className="block h-auto w-full"
+                            className={mediaClassName}
                             decoding="async"
                             loading="lazy"
                             src={p.image}
