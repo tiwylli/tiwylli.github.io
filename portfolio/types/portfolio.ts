@@ -9,7 +9,7 @@ export type NavItem = {
 export type HeroContent = {
   name: string;
   intro: LocalizedText;
-  resumeUrl?: string;
+  resumeUrl?: LocalizedText;
 };
 
 export type SocialLink = {

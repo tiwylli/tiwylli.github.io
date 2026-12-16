@@ -29,7 +29,7 @@ The build checks TypeScript and writes the static site to `portfolio/out/`. Prev
 ## Edit the portfolio
 
 - Edit the introduction, résumé link, navigation, and entries in [`data/portfolio.ts`](portfolio/data/portfolio.ts). Add both `en` and `fr` for translated fields and keep slugs and media paths shared. Each navigation hash should match a homepage section ID.
-- Edit interface translations in [`lib/messages.ts`](portfolio/lib/messages.ts). The site exports English HTML and remembers each visitor’s language choice in their browser. French copy uses Canadian French, and the résumé link currently opens the English PDF.
+- Edit interface translations in [`lib/messages.ts`](portfolio/lib/messages.ts). The site exports English HTML and remembers each visitor’s language choice in their browser. French copy uses Canadian French, and the résumé button opens the research PDF for the selected language.
 - Add project and research images or videos to [`public/`](portfolio/public/) and use root-relative paths in the content. The `projects` and `research` entries generate their detail pages from their slugs. If you add or rename a detail route, update [`public/sitemap.xml`](portfolio/public/sitemap.xml) and the [root sitemap](sitemap.xml).
 - Change homepage composition in [`app/page.tsx`](portfolio/app/page.tsx) and shared typography and styling in [`styles/globals.css`](portfolio/styles/globals.css). Site metadata defaults live in [`config/site.ts`](portfolio/config/site.ts).
 

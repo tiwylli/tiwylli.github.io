@@ -10,7 +10,7 @@ export const messages = {
   leadership: { en: "Leadership", fr: "Engagement" },
   greeting: { en: "Hello! 👋", fr: "Bonjour! 👋" },
   introduction: { en: "I'm", fr: "Je m’appelle" },
-  resume: { en: "Resume", fr: "CV (PDF en anglais)" },
+  resume: { en: "Resume", fr: "CV" },
   email: { en: "Email", fr: "Courriel" },
   linkedIn: { en: "LinkedIn", fr: "LinkedIn" },
   gitHub: { en: "GitHub", fr: "GitHub" },

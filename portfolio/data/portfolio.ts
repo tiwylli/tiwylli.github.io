@@ -23,7 +23,10 @@ export const hero: HeroContent = {
     en: "Computer Vision & Graphics Research Engineer",
     fr: "Ingénieur de recherche en vision par ordinateur et en infographie",
   },
-  resumeUrl: "https://wylliamcantincharawi.dev/resume/output/research.pdf",
+  resumeUrl: {
+    en: "https://wylliamcantincharawi.dev/resume/output/research.pdf",
+    fr: "https://wylliamcantincharawi.dev/resume/output/research-fr.pdf",
+  },
 };
 
 export const socialLinks: SocialLink[] = [
