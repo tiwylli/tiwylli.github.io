@@ -1,3 +1,4 @@
+import type { OrganizationImageId } from "@/data/organizations";
 import type { LocalizedText } from "@/lib/messages";
 
 export type NavItem = {
@@ -39,6 +40,7 @@ export type Project = {
 
 export type Role = {
   company: string | LocalizedText;
+  organizationImage?: OrganizationImageId;
   title: LocalizedText;
   period: LocalizedText;
   summary: LocalizedText;
@@ -47,6 +49,7 @@ export type Role = {
 
 export type EducationItem = {
   school: string | LocalizedText;
+  organizationImage?: OrganizationImageId;
   degree: LocalizedText;
   period: LocalizedText;
   summary?: LocalizedText;

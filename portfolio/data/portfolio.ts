@@ -152,6 +152,7 @@ export const research: Project[] = [
 export const roles: Role[] = [
   {
     company: "Zebra Technologies",
+    organizationImage: "zebra",
     title: {
       en: "Computer Vision Researcher",
       fr: "Chercheur en vision par ordinateur",
@@ -167,6 +168,7 @@ export const roles: Role[] = [
       en: "CVG Kawasaki Laboratory, Kyushu University | Multimedia Lab & LIVIA, ÉTS",
       fr: "Laboratoire CVG Kawasaki, Université de Kyushu | Laboratoire multimédia et LIVIA, ÉTS",
     },
+    organizationImage: "kyushu",
     title: {
       en: "Computer Vision and Graphics Researcher",
       fr: "Chercheur en vision par ordinateur et en infographie",
@@ -188,6 +190,7 @@ export const roles: Role[] = [
       en: "Zebra Technologies | Matrox Imaging Industrial Research Chair, LIVIA",
       fr: "Zebra Technologies | Chaire de recherche industrielle Matrox Imaging, LIVIA",
     },
+    organizationImage: "zebra",
     title: {
       en: "Computer Vision Research Developer",
       fr: "Développeur en recherche en vision par ordinateur",
@@ -210,6 +213,7 @@ export const roles: Role[] = [
   },
   {
     company: "Loto-Québec, Technologies Nter",
+    organizationImage: "loto-quebec",
     title: { en: "Analyst Programmer", fr: "Analyste-programmeur" },
     period: { en: "Jan 2022 — Apr 2022", fr: "Janv. 2022 — avr. 2022" },
     summary: {
@@ -236,6 +240,7 @@ export const roles: Role[] = [
       en: "Vokeso - Gold Microsoft Partner",
       fr: "Vokeso – Partenaire Microsoft Gold",
     },
+    organizationImage: "vokeso",
     title: { en: "Junior Developer", fr: "Développeur junior" },
     period: { en: "May 2021 — Aug 2021", fr: "Mai 2021 — août 2021" },
     summary: {
@@ -262,6 +267,7 @@ export const roles: Role[] = [
 export const leadership: Role[] = [
   {
     company: "École de Technologie Supérieure (ÉTS)",
+    organizationImage: "ets",
     title: {
       en: "Technology Application Technician",
       fr: "Technicien en applications technologiques",
@@ -283,6 +289,7 @@ export const leadership: Role[] = [
       en: "ÉTS Student Association (AÉÉTS)",
       fr: "Association étudiante de l’ÉTS (AÉÉTS)",
     },
+    organizationImage: "aeets",
     title: {
       en: "Software Engineering Representative Administrator",
       fr: "Administrateur et représentant du génie logiciel",
@@ -305,6 +312,7 @@ export const leadership: Role[] = [
   },
   {
     company: "274e groupe scout St-Ephrem",
+    organizationImage: "saint-ephrem",
     title: { en: "Scouting Volunteer", fr: "Bénévole scout" },
     period: { en: "Sep 2007 — Jan 2023", fr: "Sept. 2007 — janv. 2023" },
     summary: {
@@ -326,6 +334,7 @@ export const education: EducationItem[] = [
       en: "Multimedia Lab & ILLS | École de Technologie Supérieure (ÉTS)",
       fr: "Laboratoire multimédia et ILLS | École de Technologie Supérieure (ÉTS)",
     },
+    organizationImage: "ets",
     degree: {
       en: "Doctorate of Engineering | Computer Vision & Graphics",
       fr: "Doctorat en génie | Vision par ordinateur et infographie",
@@ -341,6 +350,7 @@ export const education: EducationItem[] = [
   },
   {
     school: "École de Technologie Supérieure (ÉTS)",
+    organizationImage: "ets",
     degree: {
       en: "Bachelor of Software Engineering",
       fr: "Baccalauréat en génie logiciel",

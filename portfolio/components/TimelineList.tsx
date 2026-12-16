@@ -2,9 +2,13 @@ import type { LocalizedText as Translation } from "@/lib/messages";
 import type { Role } from "@/types/portfolio";
 
 import { LocalizedText } from "@/components/LocalizedText";
+import { OrganizationCardHeading } from "@/components/OrganizationCardHeading";
 import { cn } from "@/lib/utils";
 
-type TimelineItem = Pick<Role, "company" | "period" | "title"> & {
+type TimelineItem = Pick<
+  Role,
+  "company" | "organizationImage" | "period" | "title"
+> & {
   bullets: Translation[];
 };
 
@@ -21,7 +25,7 @@ export function TimelineList({ items, className }: TimelineListProps) {
         className,
       )}
     >
-      {items.map(({ company, title, period, bullets }) => (
+      {items.map(({ company, organizationImage, title, period, bullets }) => (
         <li
           key={`${typeof company === "string" ? company : company.en}-${title.en}`}
           className="relative"
@@ -30,17 +34,12 @@ export function TimelineList({ items, className }: TimelineListProps) {
             <span className="absolute left-1/2 top-0 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
               <span className="h-3 w-3 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-900/60" />
             </span>
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="heading-card text-slate-900 dark:text-slate-100">
-                <LocalizedText text={title} />
-              </h3>
-              <span className="text-xs font-semibold uppercase tracking-wide text-emerald-900/70 dark:text-emerald-200/80">
-                <LocalizedText text={period} />
-              </span>
-            </div>
-            <p className="mt-1 font-semibold text-emerald-700 dark:text-emerald-200">
-              <LocalizedText text={company} />
-            </p>
+            <OrganizationCardHeading
+              organization={company}
+              organizationImage={organizationImage}
+              period={period}
+              title={title}
+            />
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
               {bullets.map((bullet) => (
                 <li key={bullet.en}>
