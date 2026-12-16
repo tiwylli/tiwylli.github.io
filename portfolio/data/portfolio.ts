@@ -199,8 +199,8 @@ export const roles: Role[] = [
     },
     bullets: [
       {
-        en: "Developed a Python pipeline to augment barcode datasets using C++ and Matrox Imaging Library, generating test files and benchmarks that cut costs by 1,500%.",
-        fr: "Développement d’une chaîne de traitement en Python faisant appel au C++ et à Matrox Imaging Library pour enrichir des jeux de données de codes-barres et produire des fichiers de test ainsi que des bancs d’essai qui ont réduit les coûts de 1 500 %.",
+        en: "Developed a Python pipeline to augment barcode datasets using C++ and Matrox Imaging Library, generating test files and benchmarks that cut costs by 15x.",
+        fr: "Développement d’une chaîne de traitement en Python faisant appel au C++ et à Matrox Imaging Library pour enrichir des jeux de données de codes-barres et produire des fichiers de test ainsi que des bancs d’essai qui ont réduit les coûts de 15x.",
       },
       {
         en: "Captured real-world hazmat label data, built and augmented a dataset, and trained an RTMDet/YOLO model reaching 98.2% accuracy on video feeds.",
@@ -331,8 +331,8 @@ export const education: EducationItem[] = [
       fr: "Doctorat en génie | Vision par ordinateur et infographie",
     },
     period: {
-      en: "Expected Graduation Dec 2027",
-      fr: "Diplomation prévue en déc. 2027",
+      en: "Expected Graduation Dec 2028",
+      fr: "Diplomation prévue en déc. 2028",
     },
     summary: {
       en: "Researching computer vision and graphics as part of a fast-track doctoral program.",
