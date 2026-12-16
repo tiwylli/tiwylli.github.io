@@ -59,6 +59,7 @@ export default function CvtBackground({
 
     if (!canvas || !context) return;
 
+    const seed = Math.floor(Math.random() * 0x100000000);
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
@@ -72,6 +73,7 @@ export default function CvtBackground({
     let frame: number | undefined;
     let lastFrame: number | undefined;
     let resizeTimer: number | undefined;
+    let entrance: Animation | undefined;
     let isDeformed = false;
 
     const paint = () => {
@@ -100,11 +102,12 @@ export default function CvtBackground({
 
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
+      const firstPaint = mesh === null;
 
       if (!width || !height) return;
 
       if (mesh?.width !== width || mesh.height !== height) {
-        mesh = createVoronoiMesh(numSites, width, height);
+        mesh = createVoronoiMesh(numSites, width, height, seed);
       }
 
       pixelRatio = Math.min(window.devicePixelRatio, 2);
@@ -119,6 +122,13 @@ export default function CvtBackground({
         0,
       );
       paint();
+
+      if (firstPaint && !motionPreference.matches) {
+        entrance = canvas.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 450,
+          easing: "ease-out",
+        });
+      }
     };
 
     const queueResize = () => {
@@ -246,6 +256,11 @@ export default function CvtBackground({
       tap = null;
     };
 
+    const updateMotionPreference = () => {
+      entrance?.cancel();
+      resetMotion();
+    };
+
     repaint.current = paint;
     resize();
 
@@ -267,12 +282,17 @@ export default function CvtBackground({
     window.addEventListener("scroll", cancelTap, passive);
     window.addEventListener("blur", resetMotion, passive);
     document.addEventListener("visibilitychange", resetMotion, passive);
-    motionPreference.addEventListener("change", resetMotion, passive);
+    motionPreference.addEventListener(
+      "change",
+      updateMotionPreference,
+      passive,
+    );
 
     return () => {
       listeners.abort();
       observer.disconnect();
       repaint.current = null;
+      entrance?.cancel();
 
       if (frame !== undefined) window.cancelAnimationFrame(frame);
       if (resizeTimer !== undefined) window.clearTimeout(resizeTimer);

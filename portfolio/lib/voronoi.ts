@@ -28,19 +28,24 @@ export interface MeshAppearance {
 const RELAXATION_PASSES = 12;
 const SETTLE_DISTANCE = 0.04;
 
-function seedPoints(count: number, width: number, height: number) {
+function seedPoints(
+  count: number,
+  width: number,
+  height: number,
+  seed: number,
+) {
   const points = new Float64Array(count * 2);
   const rows = Math.min(
     count,
     Math.max(1, Math.round(Math.sqrt((count * height) / width))),
   );
-  let seed = count;
+  let randomState = seed;
   let offset = 0;
 
   function jitter() {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    randomState = (Math.imul(1664525, randomState) + 1013904223) >>> 0;
 
-    return (seed / 0x100000000 - 0.5) * 0.55;
+    return (randomState / 0x100000000 - 0.5) * 0.55;
   }
 
   for (let row = 0; row < rows; row++) {
@@ -78,8 +83,9 @@ export function createVoronoiMesh(
   count: number,
   width: number,
   height: number,
+  seed: number,
 ): VoronoiMesh {
-  const delaunay = new Delaunay<Point>(seedPoints(count, width, height));
+  const delaunay = new Delaunay<Point>(seedPoints(count, width, height, seed));
   const points = delaunay.points;
   const diagram = delaunay.voronoi([0, 0, width, height]);
 
