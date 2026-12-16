@@ -49,6 +49,7 @@ export function PortfolioSection({ entries, section }: PortfolioSectionProps) {
               <Card
                 key={p.slug}
                 className="rounded-xl border border-emerald-200 bg-emerald-50/90 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 dark:border-emerald-800/70 dark:bg-slate-900/70"
+                data-voronoi-ignore=""
               >
                 <CardBody className="flex flex-col gap-4 pt-4">
                   <div

@@ -1,16 +1,20 @@
-// Minimal types to satisfy TS for d3-delaunay usage in CvtBackground.
 declare module "d3-delaunay" {
-  export interface Voronoi<P = any> {
+  type PathContext = Pick<
+    CanvasRenderingContext2D,
+    "moveTo" | "lineTo" | "closePath"
+  >;
+
+  export interface Voronoi<P> {
     cellPolygon(index: number): P[] | null;
+    render(context: PathContext): void;
+    renderCell(index: number, context: PathContext): void;
+    update(): this;
   }
 
-  export class Delaunay<P = any> {
-    static from(
-      points: Iterable<P>,
-      getX?: (point: P) => number,
-      getY?: (point: P) => number,
-    ): Delaunay<P>;
+  export class Delaunay<P> {
+    constructor(points: Float64Array);
 
+    readonly points: Float64Array;
     voronoi(bounds: [number, number, number, number]): Voronoi<P>;
   }
 }
