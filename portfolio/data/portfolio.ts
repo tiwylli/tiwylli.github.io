@@ -90,7 +90,6 @@ export const projects: Project[] = [
       fr: "Moteur de rendu Monte-Carlo à base physique intégrant MIS et NEE, des BSDF paramétriques, une méthode hybride à intersections analytiques et à progression dans des champs de distance signée, ainsi que des milieux participants.",
     },
     tech: ["Rust", "Python", "Blender"],
-    github: "https://github.com/tiwylli/PBR-Engine",
     details: [
       {
         en: "Global illumination integrators with next-event estimation + multiple importance sampling (BSDF/emitter), including a volumetric MIS path tracer for homogeneous media with Henyey–Greenstein scattering.",
