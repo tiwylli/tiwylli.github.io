@@ -19,7 +19,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
+    <div className="page-foreground">
       <h2>
         <LocalizedText text={messages.error} />
       </h2>

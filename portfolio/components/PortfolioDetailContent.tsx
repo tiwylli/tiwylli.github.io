@@ -44,7 +44,7 @@ export function PortfolioDetailContent({
       />
       <div className="relative z-0 min-h-screen">
         <BackgroundLayer />
-        <div className="relative z-10 px-8 sm:px-12 md:px-24">
+        <div className="page-foreground relative z-10 px-8 sm:px-12 md:px-24">
           <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 pt-10 text-sm text-slate-600 dark:text-slate-300">
             <NextLink className={navigationLinkClassName} href={`/#${section}`}>
               ←{" "}

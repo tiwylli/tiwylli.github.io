@@ -24,7 +24,7 @@ export default function HomePage() {
       />
       <div className="relative z-0 min-h-screen">
         <BackgroundLayer density="home" />
-        <div className="relative z-10 px-8 sm:px-12 md:px-24">
+        <div className="page-foreground relative z-10 px-8 sm:px-12 md:px-24">
           <HeaderNav />
           <HeroSection />
           {/* <AboutSection /> */}

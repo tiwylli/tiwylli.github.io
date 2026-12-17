@@ -7,6 +7,8 @@ import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import { fontSans, fontDisplay, fontTektur } from "@/config/fonts";
+import { localeBootstrap } from "@/lib/locale";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -53,13 +55,15 @@ export default function RootLayout({
 }) {
   return (
     <html suppressHydrationWarning className="scroll-smooth" lang="en">
-      <head />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: localeBootstrap }} />
+      </head>
       <body
         className={clsx(
           "min-h-screen bg-background font-sans text-foreground antialiased",
           fontSans.variable,
           fontDisplay.variable,
-          fontTektur.variable
+          fontTektur.variable,
         )}
       >
         <Providers

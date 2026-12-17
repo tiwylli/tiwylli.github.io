@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="grid min-h-screen place-items-center bg-white text-center font-sans text-black dark:bg-black dark:text-white">
+    <div className="page-foreground grid min-h-screen place-items-center bg-white text-center font-sans text-black dark:bg-black dark:text-white">
       <LocalizedPageTitle title={title} />
       <div className="absolute top-3 right-3">
         <LanguageToggle />

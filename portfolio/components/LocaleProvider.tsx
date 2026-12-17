@@ -3,9 +3,9 @@
 import type { Locale } from "@/lib/messages";
 import type { ReactNode } from "react";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useState } from "react";
 
-const storageKey = "portfolio-language";
+import { storageKey } from "@/lib/locale";
 
 const LocaleContext = createContext<{
   locale: Locale;
@@ -15,20 +15,23 @@ const LocaleContext = createContext<{
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setCurrentLocale] = useState<Locale>("en");
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(storageKey);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
 
-      if (saved === "en" || saved === "fr") {
-        setCurrentLocale(saved);
-      }
-    } catch {
-      // The default still works when browser storage is unavailable.
+    if (root.dataset.entrance === "pending" && locale === "en") {
+      setCurrentLocale("fr");
+
+      return;
     }
-  }, []);
 
-  useEffect(() => {
-    document.documentElement.lang = locale === "fr" ? "fr-CA" : "en";
+    root.lang = locale === "fr" ? "fr-CA" : "en";
+    if (root.dataset.entrance === "pending") {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        delete root.dataset.entrance;
+      } else {
+        root.dataset.entrance = "ready";
+      }
+    }
   }, [locale]);
 
   function setLocale(nextLocale: Locale) {
