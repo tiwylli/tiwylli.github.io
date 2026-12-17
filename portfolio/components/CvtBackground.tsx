@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import {
-  createVoronoiMesh,
+  createVoronoiField,
   drawVoronoiMesh,
   moveVoronoiMesh,
   type MeshAppearance,
@@ -27,7 +27,7 @@ interface TapStart extends PointerSample {
 
 const HOVER_TIMEOUT = 90;
 const RIPPLE_DURATION = 450;
-const RESIZE_DELAY = 120;
+const MAX_CANVAS_DIMENSION = 4096;
 const TAP_DISTANCE = 10;
 const TAP_DURATION = 350;
 const FOREGROUND_SELECTOR =
@@ -39,11 +39,20 @@ function isOpenSpace(x: number, y: number) {
   return element !== null && !element.closest(FOREGROUND_SELECTOR);
 }
 
+function getRenderScale(width: number, height: number) {
+  return Math.min(
+    window.devicePixelRatio,
+    2,
+    MAX_CANVAS_DIMENSION / Math.max(width, height),
+  );
+}
+
 export default function CvtBackground({
   numSites,
   palette,
   strokeColor,
 }: CvtBackgroundProps) {
+  const viewportRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const appearance = useRef<MeshAppearance>({ palette, strokeColor });
   const repaint = useRef<(() => void) | null>(null);
@@ -54,25 +63,27 @@ export default function CvtBackground({
   }, [palette, strokeColor]);
 
   useEffect(() => {
+    const viewport = viewportRef.current;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
 
-    if (!canvas || !context) return;
+    if (!viewport || !canvas || !context) return;
 
-    const seed = Math.floor(Math.random() * 0x100000000);
+    const meshForViewport = createVoronoiField(
+      numSites,
+      Math.floor(Math.random() * 0x100000000),
+    );
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
     const listeners = new AbortController();
     const passive = { capture: true, passive: true, signal: listeners.signal };
     let mesh: VoronoiMesh | null = null;
-    let pixelRatio = 0;
     let hover: PointerSample | null = null;
     let ripple: PointerSample | null = null;
     let tap: TapStart | null = null;
     let frame: number | undefined;
     let lastFrame: number | undefined;
-    let resizeTimer: number | undefined;
     let entrance: Animation | undefined;
     let isDeformed = false;
 
@@ -98,21 +109,33 @@ export default function CvtBackground({
     };
 
     const resize = () => {
-      resizeTimer = undefined;
-
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      const firstPaint = mesh === null;
+      const width = viewport.clientWidth;
+      const height = viewport.clientHeight;
 
       if (!width || !height) return;
 
-      if (mesh?.width !== width || mesh.height !== height) {
-        mesh = createVoronoiMesh(numSites, width, height, seed);
-      }
+      const scale = getRenderScale(width, height);
+      const bitmapWidth = Math.max(1, Math.round(width * scale));
+      const bitmapHeight = Math.max(1, Math.round(height * scale));
+      const firstPaint = mesh === null;
 
-      pixelRatio = Math.min(window.devicePixelRatio, 2);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
+      if (
+        !firstPaint &&
+        canvas.width === bitmapWidth &&
+        canvas.height === bitmapHeight &&
+        canvas.style.width === `${width}px` &&
+        canvas.style.height === `${height}px`
+      )
+        return;
+
+      mesh = meshForViewport(width, height, mesh);
+      tap = null;
+
+      // The viewport clips the old bitmap until the new one is ready to paint.
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      if (canvas.width !== bitmapWidth) canvas.width = bitmapWidth;
+      if (canvas.height !== bitmapHeight) canvas.height = bitmapHeight;
       context.setTransform(
         canvas.width / width,
         0,
@@ -131,28 +154,20 @@ export default function CvtBackground({
       }
     };
 
-    const queueResize = () => {
-      if (resizeTimer !== undefined) window.clearTimeout(resizeTimer);
+    const watchResolution = () => {
+      const resolution = window.matchMedia(
+        `(resolution: ${window.devicePixelRatio}dppx)`,
+      );
 
-      if (
-        mesh?.width === canvas.clientWidth &&
-        mesh.height === canvas.clientHeight &&
-        pixelRatio === Math.min(window.devicePixelRatio, 2)
-      ) {
-        resizeTimer = undefined;
-
-        return;
-      }
-
-      resetMotion();
-      resizeTimer = window.setTimeout(resize, RESIZE_DELAY);
+      resolution.addEventListener("change", watchResolution, {
+        once: true,
+        signal: listeners.signal,
+      });
+      resize();
     };
 
     const canAnimate = () =>
-      mesh !== null &&
-      resizeTimer === undefined &&
-      !motionPreference.matches &&
-      !document.hidden;
+      mesh !== null && !motionPreference.matches && !document.hidden;
 
     const drawFrame = (time: number) => {
       frame = undefined;
@@ -262,12 +277,11 @@ export default function CvtBackground({
     };
 
     repaint.current = paint;
-    resize();
+    watchResolution();
 
-    const observer = new ResizeObserver(queueResize);
+    const observer = new ResizeObserver(resize);
 
-    observer.observe(canvas);
-    window.addEventListener("resize", queueResize, passive);
+    observer.observe(viewport);
     window.addEventListener("pointermove", pointerMove, passive);
     window.addEventListener("pointerdown", pointerDown, passive);
     window.addEventListener("pointerup", pointerUp, passive);
@@ -295,15 +309,16 @@ export default function CvtBackground({
       entrance?.cancel();
 
       if (frame !== undefined) window.cancelAnimationFrame(frame);
-      if (resizeTimer !== undefined) window.clearTimeout(resizeTimer);
     };
   }, [numSites]);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={viewportRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 block h-full w-full"
-    />
+      className="pointer-events-none fixed top-0 left-0 z-0 h-screen w-full overflow-hidden supports-[height:100dvh]:h-dvh"
+    >
+      <canvas ref={canvasRef} className="block" />
+    </div>
   );
 }
