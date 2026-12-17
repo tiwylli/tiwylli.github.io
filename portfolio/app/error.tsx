@@ -2,6 +2,9 @@
 
 import { useEffect } from "react";
 
+import { LocalizedText } from "@/components/LocalizedText";
+import { messages } from "@/lib/messages";
+
 export default function Error({
   error,
   reset,
@@ -17,14 +20,16 @@ export default function Error({
 
   return (
     <div>
-      <h2>Something went wrong!</h2>
+      <h2>
+        <LocalizedText text={messages.error} />
+      </h2>
       <button
         onClick={
           // Attempt to recover by trying to re-render the segment
           () => reset()
         }
       >
-        Try again
+        <LocalizedText text={messages.tryAgain} />
       </button>
     </div>
   );
